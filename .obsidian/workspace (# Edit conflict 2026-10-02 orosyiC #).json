@@ -1,0 +1,244 @@
+{
+  "main": {
+    "id": "166408e1d90eec39",
+    "type": "split",
+    "children": [
+      {
+        "id": "6a3581c8d5b34199",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "aedd86cb024eb3ef",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "60 Parcours/PortSwigger.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "PortSwigger"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "e310c39cd80886d7",
+    "type": "split",
+    "children": [
+      {
+        "id": "e7ba2d1eca23f4ef",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a613f2a8a3792cb6",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorateur de fichiers"
+            }
+          },
+          {
+            "id": "d14dd1ab4f875050",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Rechercher"
+            }
+          },
+          {
+            "id": "ae9620890da94879",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Signets"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "20ef9e08ee17789e",
+    "type": "split",
+    "children": [
+      {
+        "id": "eebb6a3c8d355206",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "506742e5177e2d7c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "60 Parcours/PortSwigger.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Rétroliens"
+            }
+          },
+          {
+            "id": "ca1610507e725911",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "60 Parcours/PortSwigger.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Liens sortants"
+            }
+          },
+          {
+            "id": "dfd6cc84d5d6b71d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Mots-clés"
+            }
+          },
+          {
+            "id": "0fc658f364d110ba",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Toutes les propriétés"
+            }
+          },
+          {
+            "id": "ed700aaa046b9924",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "60 Parcours/PortSwigger.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Plan"
+            }
+          },
+          {
+            "id": "1c924dab195aaa4c",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Ouvrir le sélecteur rapide": false,
+      "graph:Ouvrir la vue graphique": false,
+      "canvas:Créer une nouvelle toile": false,
+      "daily-notes:Ouvrir la note quotidienne": false,
+      "command-palette:Ouvrir la palette de commandes": false,
+      "workspaces:Gérer les espaces de travail": false,
+      "bases:Créer une nouvelle base": false,
+      "templater-obsidian:Templater": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false,
+      "obsidian-spaced-repetition:Apprendre les flashcards": false
+    }
+  },
+  "active": "aedd86cb024eb3ef",
+  "lastOpenFiles": [
+    "30 Outils/Burp Suite.md",
+    "20 Techniques/02 Web/Access control.md",
+    "20 Techniques/02 Web/Business logic vulnerabilities.md",
+    "20 Techniques/02 Web/Clickjacking.md",
+    "20 Techniques/02 Web/CORS.md",
+    "20 Techniques/02 Web/API testing.md",
+    "90 Templates/Lab PortSwigger.md",
+    "90 Templates/Journal.md",
+    "90 Templates/Concept.md",
+    "90 Templates/Cheatsheet.md",
+    "Mode d'emploi.md",
+    "60 Parcours/PortSwigger.md",
+    "40 Writeups/PortSwigger/Prototype pollution",
+    "20 Techniques/02 Web/Prototype pollution.md",
+    "40 Writeups/PortSwigger/JWT attacks",
+    "20 Techniques/02 Web/JWT attacks.md",
+    "40 Writeups/PortSwigger/OAuth authentication",
+    "20 Techniques/02 Web/OAuth authentication.md",
+    "40 Writeups/PortSwigger/HTTP request smuggling",
+    "20 Techniques/02 Web/HTTP request smuggling.md",
+    "40 Writeups/PortSwigger/HTTP Host header attacks",
+    "20 Techniques/02 Web/HTTP Host header attacks.md",
+    "40 Writeups/PortSwigger/Web cache poisoning",
+    "20 Techniques/02 Web/Web cache poisoning.md",
+    "40 Writeups/PortSwigger/Server-side template injection",
+    "20 Techniques/02 Web/Server-side template injection.md",
+    "40 Writeups/PortSwigger/GraphQL API vulnerabilities",
+    "20 Techniques/02 Web/GraphQL API vulnerabilities.md",
+    "40 Writeups/PortSwigger/Web LLM attacks",
+    "20 Techniques/02 Web/Web LLM attacks.md",
+    "40 Writeups/PortSwigger/Insecure deserialization",
+    "20 Techniques/02 Web/Insecure deserialization.md",
+    "20 Techniques/02 Web/WebSockets.md",
+    "20 Techniques/02 Web/DOM-based vulnerabilities.md",
+    "20 Techniques/02 Web/CSRF.md",
+    "20 Techniques/02 Web/XSS.md"
+  ]
+}

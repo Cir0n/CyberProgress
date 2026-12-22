@@ -1,0 +1,6 @@
+{
+  "folder": "01 Journal",
+  "format": "YYYY-MM-DD",
+  "template": "90 Templates/Journal",
+  "autorun": false
+}

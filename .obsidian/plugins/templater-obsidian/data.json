@@ -1,0 +1,66 @@
+{
+  "command_timeout": 5,
+  "templates_folder": "90 Templates",
+  "templates_pairs": [
+    [
+      "",
+      ""
+    ]
+  ],
+  "trigger_on_file_creation": true,
+  "auto_jump_to_cursor": false,
+  "enable_system_commands": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "enable_folder_templates": true,
+  "folder_templates": [
+    {
+      "folder": "10 Concepts",
+      "template": "90 Templates/Concept.md"
+    },
+    {
+      "folder": "20 Techniques",
+      "template": "90 Templates/Technique.md"
+    },
+    {
+      "folder": "30 Outils",
+      "template": "90 Templates/Outil.md"
+    },
+    {
+      "folder": "40 Writeups",
+      "template": "90 Templates/Writeup.md"
+    },
+    {
+      "folder": "50 Cheatsheets",
+      "template": "90 Templates/Cheatsheet.md"
+    },
+    {
+      "folder": "01 Journal",
+      "template": "90 Templates/Journal.md"
+    },
+    {
+      "folder": "40 Writeups/PortSwigger",
+      "template": "90 Templates/Lab PortSwigger.md"
+    },
+    {
+      "folder": "20 Techniques/02 Web",
+      "template": "90 Templates/Vuln\u00e9rabilit\u00e9 Web.md"
+    }
+  ],
+  "enable_file_templates": false,
+  "file_templates": [
+    {
+      "regex": ".*",
+      "template": ""
+    }
+  ],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [
+    ""
+  ],
+  "startup_templates": [
+    ""
+  ],
+  "intellisense_render": 1
+}
