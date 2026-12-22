@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "20 Techniques/02 Web/SQL injection.md",
+                "file": "20 Techniques/02 Web/Path traversal.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SQL injection"
+              "title": "Path traversal"
             }
           }
         ],
@@ -191,8 +191,8 @@
             "state": {
               "type": "review-queue-list-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "review-queue-list-view"
+              "icon": "SpacedRepIcon",
+              "title": "Cartes à apprendre"
             }
           }
         ],
@@ -216,7 +216,7 @@
       "obsidian-spaced-repetition:Apprendre les flashcards": false
     }
   },
-  "active": "1c924dab195aaa4c",
+  "active": "c35243024160ba31",
   "lastOpenFiles": [
     "20 Techniques/02 Web/SQL injection.md",
     "00 Inbox/Sans titre.md",

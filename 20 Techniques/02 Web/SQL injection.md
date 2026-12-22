@@ -73,7 +73,10 @@ ce qui donnerais la requête suivante :
 SELECT * FROM users WHERE username = 'philippe' --' and password = 'password'
 ```
 Du coup la partie password est ignorée et on est connecter, on peut donc faire la même chose avec : `user: administrateur` et ce connecter en tant qu'administrateur.
->[!Danger] Cette technique necessite de connaitre un nom d'utilisateur sinon elle est inutile
+
+>[!Danger] Cette technique necessite de connaitre un nom d'utilisateur sinon elle est inutile,
+>**Elle reste très rare de nos jours** 
+
 
 ## UNION attaque
 
@@ -159,7 +162,7 @@ Tous les SGBD on une sorte de table qui décrit la BDD.
 
 >[!EXEMPLE]
 >```SQL
->SELECT * FROM information._schema.tables
+>SELECT * FROM information_schema.tables
 >```
 
 Ce qui donne le résultat suivant : 
@@ -189,7 +192,7 @@ Imaginons une application qui prend prend un cookie :
 Cookie : TrackingId=u5YD3PapBcR4lN3e7Tj4
 ```
 
-Quand une requête contenant un trackingID cookie est traitée, l'application utilise uen requête SQL pour savoir si il s'agit d'un utilisateur connu ou non il fait : 
+Quand une requête contenant un trackingID cookie est traitée, l'application utilise une requête SQL pour savoir si il s'agit d'un utilisateur connu ou non il fait : 
 ```SQL
 SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4'
 ```
@@ -217,11 +220,11 @@ Cela nous permet de déterminer la réponse a chacune des condition injecter et 
 >```http
 > xyz' AND SUBSTRING((SELECT Password FROM Users WHERE Username='Administrator'), 1, 1) > 'm 
 >``` 
->Cette requête va faire afficher le message "Welcome Back" nous indiquant que la condition est vrai, donc le premier mots de passe du password est supérieur a `m`
+>Cette requête va faire afficher le message "Welcome Back" nous indiquant que la condition est vrai, donc la première lettre du password est supérieur a `m`
 >
 >On continu :
 >```http
->xyz' AND SUBSTRING((SELECT Password FROM Users WHERE Username='Administrator')1, 1) > 't
+>xyz' AND SUBSTRING((SELECT Password FROM Users WHERE Username='Administrator'),1, 1) > 't
 >```
 >
 >Cela ne nous retourne pas le message "Welcome Back" donc le premier charactére est plus petit que `t` 
@@ -257,7 +260,7 @@ le mot clé `CASE` test une condition il s'agit d'un IF/ELSE en SQL, il retourne
 - Avec la première entrer le `CASE` evalue 'a' ce qui ne donne pas d'erreur (on est rentrer dans le ELSE car 1=2 n'est pas vrai)
 - Avec la deuxième entre, ça evalue 1/0 se qui provoque une erreur car on divise par 0. 
 
-Si l'erreur applique des différence dans la réponse HTTP de l'application alors on peut utiliser ça pour détermliner si la condition envoyer est vrai ou fausse. 
+Si l'erreur applique des différence dans la réponse HTTP de l'application alors on peut utiliser ça pour déterminer si la condition envoyer est vrai ou fausse. 
 
 On peut retrouver un mot de passe caractère par caractère :
 ```SQL
@@ -267,6 +270,9 @@ xyz'' AND (SELECT CASE WHEN (Username = 'Administrator' AND SUBSTRING(Password, 
 description : 
 Dans le cas ou le mots de passe admin à la position 1 est > m alors on prend 'a', ce qui ne retoune pas d'erreur donc c'est vrai, si il y a une ereur on evalue 1/0 donc une erreur.
 
+De manière claire : 
+Si la condition est vraie, on execute 1/0 donc **erreur = vrai** Pas d'erreur = faux.
+Si la première lettre du mot de passe est supérieur à 'm' alors on aura une erreur car on selectionnera 1/0 (Condition vrai) sinon on a pas d'erreur et donc c'est faux 
 
 ## Extraire des données via des message d'erreur trop verbeux
 
@@ -333,3 +339,55 @@ Quelles sont les 5 méthodes de détection d'une SQLi ?
 3. Conditions booléennes `OR 1=1` / `OR 1=2` → réponses différentes
 4. Délai (`SLEEP`) → réponse plus lente
 5. OAST → requête reçue sur ton serveur
+
+
+À quoi sert le mot-clé `UNION` dans une SQLi ?::À ajouter le résultat d'une 2e requête (la nôtre) à celui de la requête d'origine, pour afficher d'autres données dans la page
+Quelles sont les 2 conditions pour qu'une attaque `UNION` fonctionne ?::Les 2 requêtes doivent renvoyer le même nombre de colonnes, avec des types de données compatibles
+Comment trouver le nombre de colonnes avec `ORDER BY` ?::Envoyer `' ORDER BY 1--`, puis 2, 3… jusqu'à l'erreur : le nombre de colonnes est le dernier qui a marché
+Comment trouver le nombre de colonnes avec `UNION SELECT` ?::Ajouter des `NULL` un par un (`' UNION SELECT NULL--`, `NULL,NULL`…) jusqu'à ce que la requête ne fasse plus d'erreur
+Pourquoi utilise-t-on `NULL` pour compter les colonnes ?::`NULL` est compatible avec tous les types de colonnes, donc il ne provoque pas d'erreur de type
+Comment trouver une colonne qui accepte du texte ?::Remplacer un `NULL` à la fois par `'a'` (`' UNION SELECT 'a',NULL--`) : pas d'erreur = la colonne est de type texte
+Quelle particularité d'Oracle pour un `UNION SELECT` ?::Oracle exige un `FROM` : on utilise la table intégrée `dual` (`' UNION SELECT NULL FROM dual--`)
+Quelle particularité de MySQL pour le commentaire `--` ?::Il doit être suivi d'un espace (`-- `), sinon on utilise `#`
+Comment récupérer 2 valeurs dans une seule colonne (Oracle, PostgreSQL) ?::Les concaténer avec `||` : `' UNION SELECT NULL, username || '~' || password FROM users--`
+
+Requête pour obtenir la version de la base de données ?
+?
+MySQL / Microsoft : `SELECT @@version`
+Oracle : `SELECT banner FROM v$version`
+PostgreSQL : `SELECT version()`
+
+Comment lister les tables d'une base (hors Oracle) ?::`SELECT table_name FROM information_schema.tables`
+Comment lister les colonnes d'une table (hors Oracle) ?::`SELECT column_name FROM information_schema.columns WHERE table_name='users'`
+Quelle est la méthode pour cartographier une base avec une UNION ?
+?
+1. Nombre de colonnes (`ORDER BY` ou `NULL`)
+2. Colonne de type texte (`'a'`)
+3. Type et version de la base
+4. Tables via `information_schema.tables`
+5. Colonnes via `information_schema.columns`
+6. Extraire les données (`username`, `password`)
+
+Qu'est-ce qu'une Blind SQLi ?::Une SQLi où la réponse HTTP n'affiche ni le résultat de la requête ni les erreurs de la base : les attaques `UNION` ne servent à rien
+Principe d'une Blind SQLi à réponses conditionnelles ?::Injecter une condition et observer un changement dans la page (ex. « Welcome back » affiché si vrai, absent si faux)
+Comment vérifier une Blind SQLi à réponses conditionnelles ?::Comparer `' AND '1'='1` (message affiché) et `' AND '1'='2` (message absent)
+Payload pour tester le 1er caractère du mot de passe de l'administrateur ?::`' AND SUBSTRING((SELECT password FROM users WHERE username='administrator'),1,1)>'m`
+Que renvoie `SUBSTRING(password, 3, 1)` ?::Le 3e caractère du mot de passe (1 caractère à partir de la position 3)
+Quel autre nom porte `SUBSTRING` selon la base ?::`SUBSTR` (Oracle notamment)
+Comment trouver la longueur d'un mot de passe en Blind SQLi ?::Tester `' AND LENGTH((SELECT password FROM users WHERE username='administrator'))>10--` en faisant varier le nombre
+Pourquoi utiliser `>` puis `=` pour trouver un caractère ?::`>` réduit l'intervalle de recherche (recherche dichotomique), `=` confirme le caractère exact
+Quel outil Burp pour automatiser une Blind SQLi caractère par caractère ?::Intruder, en mode Cluster bomb avec 2 positions : la position du caractère et la lettre testée
+Pourquoi faut-il un `WHERE username='administrator'` dans la sous-requête ?::Sinon la sous-requête renvoie plusieurs lignes (tous les utilisateurs) et provoque une erreur
+
+Principe d'une Blind SQLi à erreurs conditionnelles ?::La page ne change pas selon vrai/faux, alors on provoque une erreur SQL seulement si la condition est vraie et on observe l'erreur (ex. code 500)
+À quoi sert `CASE WHEN … THEN … ELSE … END` en SQL ?::C'est un IF/ELSE : il renvoie une valeur différente selon que la condition est vraie ou fausse
+Pourquoi met-on `1/0` dans un `CASE` ?::Une division par zéro déclenche une erreur : elle ne s'exécute que si la condition est vraie, donc erreur = vrai
+Payload de test à erreurs conditionnelles sur Oracle ?::`' AND (SELECT CASE WHEN (1=1) THEN TO_CHAR(1/0) ELSE 'a' END FROM dual)='a` → erreur, et avec `1=2` → pas d'erreur
+Pourquoi `TO_CHAR(1/0)` sur Oracle plutôt que `1/0` ?::Les deux branches du `CASE` doivent avoir le même type : `TO_CHAR` convertit en texte comme le `'a'` du `ELSE`
+Comment vérifier qu'on est sur Oracle via une sous-requête ?::`' AND (SELECT '1' FROM dual)='1` passe sans erreur, alors que `(SELECT '1')` sans `FROM` plante
+
+Qu'est-ce qu'une SQLi basée sur des erreurs visibles ?::Une base mal configurée affiche ses messages d'erreur dans la page : on s'en sert pour y faire apparaître les données
+Comment faire afficher une donnée dans un message d'erreur ?::Forcer une conversion impossible avec `CAST((SELECT password FROM users LIMIT 1) AS int)` : l'erreur affiche la valeur texte
+Pourquoi écrire `AND 1=CAST(... AS int)` et pas seulement `AND CAST(...)` ?::`AND` attend une condition vraie/fausse : il faut comparer le résultat du `CAST` à quelque chose
+Pourquoi ajouter `LIMIT 1` dans le `CAST` ?::Pour que la sous-requête ne renvoie qu'une ligne, sinon on obtient une autre erreur
+Que peut révéler un simple `'` sur une application aux erreurs verbeuses ?::La requête SQL complète construite avec notre entrée, ce qui aide à construire le payload
